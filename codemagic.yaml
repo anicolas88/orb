@@ -1,0 +1,56 @@
+# Codemagic CI/CD — Orbe
+# Compila la app iOS de Flutter y la sube a TestFlight usando la API key de
+# App Store Connect (la misma integration que Mapio).
+#
+# Firma: como nunca se compiló en una Mac, NO existe certificado ni perfil.
+# Por eso usamos `app-store-connect fetch-signing-files ... --create`, que los
+# CREA automáticamente vía la API key. (El bloque environment.ios_signing solo
+# BUSCA perfiles existentes y por eso falla con "No matching profiles found".)
+#
+# Requiere en la app de Codemagic:
+# - la integration de App Store Connect ("Mapio App Store Connect")
+# - el grupo de variables `appstore` con CERTIFICATE_PRIVATE_KEY (secure)
+workflows:
+  ios-testflight:
+    name: Orbe iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: "Mapio App Store Connect"
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - appstore
+      vars:
+        BUNDLE_ID: "com.nicolasahumada.orbe"
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods dependencies
+        script: find . -name "Podfile" -execdir pod install \;
+      - name: Initialize keychain
+        script: keychain initialize
+      - name: Fetch or create signing files (certificate + profile)
+        script: >
+          app-store-connect fetch-signing-files "$BUNDLE_ID"
+          --type IOS_APP_STORE
+          --certificate-key @env:CERTIFICATE_PRIVATE_KEY
+          --create
+      - name: Add certificate to keychain
+        script: keychain add-certificates
+      - name: Apply provisioning profile to the Xcode project
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: >
+          flutter build ipa --release
+          --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      # Sube el build a App Store Connect (TestFlight, testers internos).
+      # No se envía a revisión beta ni de App Store todavía.
+      app_store_connect:
+        auth: integration
