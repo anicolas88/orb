@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -28,6 +29,56 @@ class GamePainter extends CustomPainter {
   final bool crt;
 
   Field get field => game.field;
+
+  // --- Caches estaticos -----------------------------------------------
+  //
+  // El painter se reconstruye en cada frame, pero el degrade del fondo, la
+  // vineta y las scanlines solo dependen del tamano y la paleta. Crearlos
+  // por frame generaba basura constante y, en los momentos de mucha accion,
+  // pausas visibles del recolector (feedback del user en el iPhone).
+
+  static Shader? _bgShader;
+  static String _bgKey = '';
+
+  static ui.Picture? _crtPicture;
+  static String _crtKey = '';
+
+  Shader _backgroundShader(Rect screen) {
+    final key = '${palette.id}:${screen.height.toStringAsFixed(1)}';
+    if (_bgKey != key) {
+      _bgShader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [palette.bgTop, palette.bgBottom],
+      ).createShader(screen);
+      _bgKey = key;
+    }
+    return _bgShader!;
+  }
+
+  ui.Picture _crtOverlay(Rect screen) {
+    final key = screen.height.toStringAsFixed(1);
+    if (_crtKey != key) {
+      final recorder = ui.PictureRecorder();
+      final c = Canvas(recorder);
+      final line = Paint()..color = const Color(0x0A000000);
+      for (var y = 0.0; y < screen.height; y += 3) {
+        c.drawRect(Rect.fromLTWH(0, y, Field.width, 1.2), line);
+      }
+      c.drawRect(
+        screen,
+        Paint()
+          ..shader = const RadialGradient(
+            radius: 1.0,
+            colors: [Color(0x00000000), Color(0x26000000)],
+            stops: [0.7, 1.0],
+          ).createShader(screen),
+      );
+      _crtPicture = recorder.endRecording();
+      _crtKey = key;
+    }
+    return _crtPicture!;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -77,15 +128,7 @@ class GamePainter extends CustomPainter {
   // --- Fondo --------------------------------------------------------------
 
   void _drawBackground(Canvas canvas, Rect screen) {
-    canvas.drawRect(
-      screen,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [palette.bgTop, palette.bgBottom],
-        ).createShader(screen),
-    );
+    canvas.drawRect(screen, Paint()..shader = _backgroundShader(screen));
 
     // Dos capas de estrellas que derivan a velocidades distintas: el
     // parallax barato que hacia profundo a un fondo de 16 bits.
@@ -517,19 +560,9 @@ class GamePainter extends CustomPainter {
 
   void _drawCrt(Canvas canvas, Rect screen) {
     // Mucho mas sutil que en la era de 4 colores: un velo, no una persiana.
-    final line = Paint()..color = const Color(0x0A000000);
-    for (var y = 0.0; y < field.height; y += 3) {
-      canvas.drawRect(Rect.fromLTWH(0, y, Field.width, 1.2), line);
-    }
-    canvas.drawRect(
-      screen,
-      Paint()
-        ..shader = const RadialGradient(
-          radius: 1.0,
-          colors: [Color(0x00000000), Color(0x26000000)],
-          stops: [0.7, 1.0],
-        ).createShader(screen),
-    );
+    // Grabado una sola vez y re-dibujado como Picture: son ~115 rectangulos
+    // que no cambian nunca.
+    canvas.drawPicture(_crtOverlay(screen));
   }
 
   @override

@@ -207,8 +207,13 @@ class BreakoutGame {
     return (bricks.length - bricksLeft) / bricks.length;
   }
 
-  /// Donde espera la pelota el saque: quieta, abajo al centro.
-  Offset get servePoint => Offset(Field.width / 2, field.height - 22);
+  /// Donde espera la pelota el saque: quieta, al centro, con aire abajo.
+  ///
+  /// A 22 unidades del fondo (la primera version) el saque quedaba pegado a
+  /// la linea de muerte: cualquier toque torpe inmediatamente despues de
+  /// sacar la mandaba abajo sin margen de reaccion. Feedback del user
+  /// jugando en el iPhone.
+  Offset get servePoint => Offset(Field.width / 2, field.height - 64);
 
   /// Visibilidad del aro para dibujarlo: 0 ausente, 1 pleno.
   double get ringVisibility => _spawnProgress.clamp(0, 1);
@@ -431,7 +436,14 @@ class BreakoutGame {
           _normalize(b);
         }
     }
-    pops.add(ScorePop(pos: paddlePos - const Offset(0, 14), text: _label(type)));
+    _addPop(ScorePop(pos: paddlePos - const Offset(0, 14), text: _label(type)));
+  }
+
+  /// Techo de textos flotantes: en una racha de multibola se acumulaban y
+  /// cada uno son cientos de rectangulos de fuente pixel por frame.
+  void _addPop(ScorePop pop) {
+    pops.add(pop);
+    if (pops.length > 8) pops.removeAt(0);
   }
 
   static String _label(PowerType type) => switch (type) {
@@ -604,7 +616,7 @@ class BreakoutGame {
       if (hitBrick.isTop) _brokeTopRows = true;
       flash = 1;
       _spawnDebris(hitBrick);
-      pops.add(
+      _addPop(
         ScorePop(
           pos: hitBrick.rect.center,
           text: combo > 1 ? '+$earned X$multiplier' : '+$earned',

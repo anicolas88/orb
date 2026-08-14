@@ -20,7 +20,15 @@ class Sfx {
   static final Sfx instance = Sfx._();
 
   final Map<String, AudioPool> _pools = {};
+  final Map<String, int> _lastPlayMs = {};
   bool _ready = false;
+
+  /// Minimo entre dos disparos del MISMO efecto. En una racha de multibola
+  /// los ladrillos suenan a rafaga y cada disparo es un mensaje al canal
+  /// nativo: sin este freno, la rafaga contribuia a los micro-freezes que
+  /// el user sintio en el iPhone. A menos de 45 ms el oido tampoco los
+  /// distingue.
+  static const _minGapMs = 45;
 
   static const _volumes = <String, double>{
     'launch': 0.5,
@@ -54,6 +62,9 @@ class Sfx {
 
   void play(String cue) {
     if (!_ready || !Store.instance.soundOn) return;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    if (now - (_lastPlayMs[cue] ?? 0) < _minGapMs) return;
+    _lastPlayMs[cue] = now;
     try {
       // Sin await: el disparo del efecto no debe bloquear el frame.
       _pools[cue]
