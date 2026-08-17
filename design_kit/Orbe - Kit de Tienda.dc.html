@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080D;}
+a{color:#9FD8FF;text-decoration:none;} a:hover{color:#FFD84A;}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#07080D;color:#E9F0FF;font-family:ui-monospace,Menlo,monospace;padding:64px;display:flex;flex-direction:column;gap:80px;align-items:flex-start">
+
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <div style="font-family:'Press Start 2P',monospace;font-size:52px;color:#E9F0FF;text-shadow:7px 7px 0 #FFD84A;line-height:1">ORBE!</div>
+    <div style="font-size:13px;color:#8b93b8;letter-spacing:.08em">KIT DE TIENDA · iOS + ANDROID · ESPAÑOL / ENGLISH / PORTUGUÊS · construido desde el código real del juego</div>
+    <div style="display:flex;gap:10px">
+      <div style="width:64px;height:22px;background:linear-gradient(180deg,#0A1230,#23408F);border:2px solid #2a3152"></div>
+      <div style="width:64px;height:22px;background:linear-gradient(180deg,#2B0F45,#8A2E63);border:2px solid #2a3152"></div>
+      <div style="width:64px;height:22px;background:linear-gradient(180deg,#04231C,#14603F);border:2px solid #2a3152"></div>
+      <div style="width:64px;height:22px;background:linear-gradient(180deg,#05060C,#1A1030);border:2px solid #2a3152"></div>
+    </div>
+  </div>
+
+  <div id="icono" style="display:flex;flex-direction:column;gap:26px">
+    <div><span style="display:inline-block;padding:10px 14px;border:3px solid #2a3152;background:#0b0e1c;color:#9FD8FF;font-family:'Press Start 2P',monospace;font-size:12px">ÍCONO</span><span style="font-size:12px;color:#6b7394;margin-left:14px">tema cambiable desde Tweaks · capas adaptive para Android</span></div>
+    <div style="display:flex;gap:44px;align-items:flex-end;flex-wrap:wrap">
+      <sc-for list="{{icons}}" as="i" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:center;flex:none">
+          <div style="width:{{i.dp}}px;height:{{i.dp}}px;border-radius:{{i.r}};overflow:hidden;position:relative;flex:none;box-shadow:0 18px 40px rgba(0,0,0,.5)">
+            <div id="{{i.id}}" style="position:absolute;left:0;top:0;width:1024px;height:1024px;transform:scale({{i.k}});transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,{{ic.bg1}},{{ic.bg2}})">
+              <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.30) 3px,transparent 4.5px),radial-gradient(rgba(255,255,255,.16) 2.4px,transparent 4px);background-size:420px 380px,260px 230px;background-position:70px 120px,30px 40px;opacity:.5"></div>
+              <div style="position:absolute;left:-20px;top:58px;width:1080px;height:100px;background:{{ic.row1}}"></div>
+              <div style="position:absolute;left:-20px;top:58px;width:1080px;height:14px;background:{{ic.row1L}}"></div>
+              <div style="position:absolute;left:-20px;top:142px;width:1080px;height:16px;background:{{ic.row1D}}"></div>
+              <div style="position:absolute;left:-96px;top:178px;width:1160px;height:100px;background:{{ic.row2}}"></div>
+              <div style="position:absolute;left:-96px;top:178px;width:1160px;height:14px;background:{{ic.row2L}}"></div>
+              <div style="position:absolute;left:-96px;top:262px;width:1160px;height:16px;background:{{ic.row2D}}"></div>
+              <div style="position:absolute;left:588px;top:170px;width:160px;height:118px;background:{{ic.patch}}"></div>
+              <div style="position:absolute;left:576px;top:186px;width:22px;height:22px;background:{{ic.p1}}"></div>
+              <div style="position:absolute;left:742px;top:216px;width:18px;height:18px;background:{{ic.p2}}"></div>
+              <div style="position:absolute;left:610px;top:286px;width:16px;height:16px;background:{{ic.p1}}"></div>
+              <div style="position:absolute;left:700px;top:158px;width:14px;height:14px;background:{{ic.p3}}"></div>
+              <div style="position:absolute;left:604px;top:428px;width:104px;height:104px;border-radius:50%;background:{{ic.ballTrail2}}"></div>
+              <div style="position:absolute;left:596px;top:392px;width:138px;height:138px;border-radius:50%;background:{{ic.ballTrail1}}"></div>
+              <div style="position:absolute;left:574px;top:328px;width:176px;height:176px;border-radius:50%;background:{{ic.ball}};box-shadow:0 0 0 20px {{ic.ballDk}}"></div>
+              <div style="position:absolute;left:610px;top:362px;width:56px;height:56px;border-radius:50%;background:#FFFFFF"></div>
+              <div style="position:absolute;left:266px;top:434px;width:492px;height:492px;border-radius:50%;border:54px solid {{ic.ring}};box-sizing:border-box;box-shadow:0 0 0 20px {{ic.ringDk}},inset 0 0 0 20px {{ic.ringDk}},0 30px 50px rgba(0,0,0,.45)"></div>
+              <div style="position:absolute;left:296px;top:464px;width:432px;height:432px;border-radius:50%;border:16px solid transparent;border-top-color:{{ic.ringHi}};box-sizing:border-box;transform:rotate(-28deg)"></div>
+              <div style="position:absolute;left:466px;top:671px;width:92px;height:18px;background:{{ic.cross}}"></div>
+              <div style="position:absolute;left:503px;top:634px;width:18px;height:92px;background:{{ic.cross}}"></div>
+              <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(0,0,0,.22) 100%)"></div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#6b7394">{{i.cap}}</div>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center;flex:none">
+        <div style="width:205px;height:205px;position:relative;flex:none;background:conic-gradient(#171a26 90deg,#0d0f18 90deg 180deg,#171a26 180deg 270deg,#0d0f18 270deg);background-size:36px 36px">
+          <div id="icon-fg" style="position:absolute;left:0;top:0;width:1024px;height:1024px;transform:scale(.2);transform-origin:0 0;background:transparent">
+            <div style="position:absolute;left:297px;top:297px;width:430px;height:430px;border-radius:50%;border:48px solid {{ic.ring}};box-sizing:border-box;box-shadow:0 0 0 18px {{ic.ringDk}},inset 0 0 0 18px {{ic.ringDk}}"></div>
+            <div style="position:absolute;left:323px;top:323px;width:378px;height:378px;border-radius:50%;border:14px solid transparent;border-top-color:{{ic.ringHi}};box-sizing:border-box;transform:rotate(-28deg)"></div>
+            <div style="position:absolute;left:471px;top:504px;width:82px;height:16px;background:{{ic.cross}}"></div>
+            <div style="position:absolute;left:504px;top:471px;width:16px;height:82px;background:{{ic.cross}}"></div>
+            <div style="position:absolute;left:596px;top:262px;width:150px;height:150px;border-radius:50%;background:{{ic.ball}};box-shadow:0 0 0 18px {{ic.ballDk}}"></div>
+            <div style="position:absolute;left:626px;top:292px;width:46px;height:46px;border-radius:50%;background:#FFFFFF"></div>
+          </div>
+          <div style="position:absolute;left:17.5%;top:17.5%;width:65%;height:65%;border:2px dashed rgba(159,216,255,.5);border-radius:50%"></div>
+        </div>
+        <div style="font-size:11px;color:#6b7394">Android adaptive · capa frente (zona segura 66%)</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center;flex:none">
+        <div style="width:205px;height:205px;position:relative;overflow:hidden;flex:none">
+          <div id="icon-bg" style="position:absolute;left:0;top:0;width:1024px;height:1024px;transform:scale(.2);transform-origin:0 0;background:linear-gradient(180deg,{{ic.bg1}},{{ic.bg2}})">
+            <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.30) 3px,transparent 4.5px),radial-gradient(rgba(255,255,255,.16) 2.4px,transparent 4px);background-size:420px 380px,260px 230px;background-position:70px 120px,30px 40px;opacity:.5"></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#6b7394">Android adaptive · capa fondo</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:10px">
+      <div style="font-family:'Press Start 2P',monospace;font-size:44px;color:{{ic.text}};text-shadow:6px 6px 0 {{ic.acc}};line-height:1">ORBE!</div>
+      <div style="font-family:'Press Start 2P',monospace;font-size:13px;color:#8b93b8">{{wordTag}}</div>
+    </div>
+  </div>
+
+  <div id="ios" style="display:flex;flex-direction:column;gap:30px">
+    <div><span style="display:inline-block;padding:10px 14px;border:3px solid #2a3152;background:#0b0e1c;color:#9FD8FF;font-family:'Press Start 2P',monospace;font-size:12px">APP STORE · iPHONE</span><span style="font-size:12px;color:#6b7394;margin-left:14px">1290×2796 · 5 capturas × 3 idiomas</span></div>
+    <sc-for list="{{iosRows}}" as="row" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Press Start 2P',monospace;font-size:13px;color:#FFD84A">{{row.label}}</div>
+        <div style="display:flex;gap:26px;align-items:flex-start">
+          <sc-for list="{{row.shots}}" as="s">
+            <div style="display:flex;flex-direction:column;gap:8px;flex:none">
+              <div style="width:{{s.dw}}px;height:{{s.dh}}px;position:relative;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.45)">
+                <div id="{{s.id}}" style="position:absolute;left:0;top:0;width:{{s.w}}px;height:{{s.h}}px;transform:scale({{s.k}});transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,{{s.bg1}},{{s.bg2}})">
+                  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 2.4px,transparent 3.6px),radial-gradient(rgba(255,255,255,.12) 1.8px,transparent 3px);background-size:380px 330px,230px 200px;background-position:60px 40px,10px 130px;opacity:.45"></div>
+                  <div style="position:absolute;left:0;right:0;top:{{s.titleTop}}px;text-align:center;font-family:'Press Start 2P',monospace;font-size:{{s.fs}}px;color:{{s.tCol}};text-shadow:{{s.tSh}}px {{s.tSh}}px 0 {{s.tShCol}};line-height:1">{{s.t1}}</div>
+                  <div style="position:absolute;left:0;right:0;top:{{s.t2Top}}px;text-align:center;font-family:'Press Start 2P',monospace;font-size:{{s.fs}}px;color:{{s.tCol}};text-shadow:{{s.tSh}}px {{s.tSh}}px 0 {{s.tShCol}};line-height:1">{{s.t2}}</div>
+                  <sc-if value="{{s.hasScene}}" hint-placeholder-val="{{false}}">
+                    <div style="position:absolute;left:{{s.devX}}px;top:{{s.devTop}}px;width:{{s.devW}}px;height:{{s.devH}}px;background:#0a0c13;border-radius:{{s.devR}}px;box-shadow:0 0 0 5px rgba(0,0,0,.55),0 60px 120px rgba(0,0,0,.55);padding:{{s.bezel}}px;box-sizing:border-box">
+                      <div style="position:relative;width:{{s.scrW}}px;height:{{s.scrH}}px;border-radius:{{s.scrR}}px;overflow:hidden;background:linear-gradient(180deg,{{s.g1}},{{s.g2}})">
+                        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 3px),radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.6px);background-size:300px 260px,180px 160px;background-position:40px 200px,90px 60px;opacity:.5"></div>
+                        <sc-for list="{{s.scene.bricks}}" as="b"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:{{b.w}}px;height:{{b.h}}px;background:{{b.bg}};box-shadow:{{b.sh}}"></div></sc-for>
+                        <sc-for list="{{s.scene.cores}}" as="b"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:{{b.w}}px;height:{{b.h}}px;background:{{b.bg}};box-shadow:{{b.sh}}"></div></sc-for>
+                        <sc-for list="{{s.scene.twinkles}}" as="tw"><div style="position:absolute;left:{{tw.x}}px;top:{{tw.y}}px;width:{{tw.d}}px;height:{{tw.d}}px;border-radius:50%;background:rgba(255,255,255,.85)"></div></sc-for>
+                        <sc-for list="{{s.scene.parts}}" as="pp"><div style="position:absolute;left:{{pp.x}}px;top:{{pp.y}}px;width:{{pp.d}}px;height:{{pp.d}}px;background:{{pp.bg}};opacity:{{pp.op}}"></div></sc-for>
+                        <sc-for list="{{s.scene.rings}}" as="rg"><div style="position:absolute;left:{{rg.x}}px;top:{{rg.y}}px;width:{{rg.d}}px;height:{{rg.d}}px;border-radius:50%;border:{{rg.bw}}px solid {{rg.col}};box-sizing:border-box;box-shadow:{{rg.sh}}"></div></sc-for>
+                        <div style="position:absolute;left:{{s.scene.arc.x}}px;top:{{s.scene.arc.y}}px;width:{{s.scene.arc.d}}px;height:{{s.scene.arc.d}}px;border-radius:50%;border:{{s.scene.arc.bw}}px solid transparent;border-top-color:{{s.scene.arc.col}};box-sizing:border-box;transform:rotate(-28deg)"></div>
+                        <sc-for list="{{s.scene.cross}}" as="cr"><div style="position:absolute;left:{{cr.x}}px;top:{{cr.y}}px;width:{{cr.w}}px;height:{{cr.h}}px;background:{{cr.bg}}"></div></sc-for>
+                        <sc-for list="{{s.scene.caps}}" as="cp">
+                          <div style="position:absolute;left:{{cp.x}}px;top:{{cp.y}}px;width:{{cp.w}}px;height:{{cp.h}}px;border-radius:{{cp.r}}px;background:{{cp.bg}};box-shadow:{{cp.sh}};display:flex;align-items:center;justify-content:center">
+                            <div style="position:absolute;left:{{cp.lx}}px;top:{{cp.ly}}px;right:{{cp.lx}}px;height:{{cp.lh}}px;border-radius:{{cp.lh}}px;background:{{cp.light}}"></div>
+                            <div style="font-family:'Press Start 2P',monospace;font-size:{{cp.fs}}px;color:{{cp.tc}};position:relative">{{cp.letter}}</div>
+                          </div>
+                        </sc-for>
+                        <sc-for list="{{s.scene.orbs}}" as="o">
+                          <div style="position:absolute;left:{{o.x}}px;top:{{o.y}}px;width:{{o.d}}px;height:{{o.d}}px;border-radius:50%;background:{{o.bg}};box-shadow:{{o.sh}};opacity:{{o.op}}">
+                            <div style="position:absolute;left:20%;top:20%;width:34%;height:34%;border-radius:50%;background:#FFFFFF;opacity:{{o.hl}}"></div>
+                          </div>
+                        </sc-for>
+                        <sc-for list="{{s.scene.pops}}" as="po"><div style="position:absolute;left:{{po.x}}px;top:{{po.y}}px;transform:translate(-50%,0);font-family:'Press Start 2P',monospace;font-size:{{po.fs}}px;color:{{po.col}};text-shadow:{{po.shx}}px {{po.shx}}px 0 rgba(0,0,0,.5);white-space:nowrap">{{po.text}}</div></sc-for>
+                        <div style="position:absolute;left:0;right:0;bottom:{{s.scene.death.bottom}}px;height:{{s.scene.death.h}}px;background:{{s.scene.death.bg}};opacity:.55"></div>
+                        <div style="position:absolute;left:0;right:0;top:0;height:{{s.scene.hud.h}}px;background:{{s.scene.hud.panel}}">
+                          <div style="position:absolute;left:0;right:0;bottom:0;height:{{s.scene.hud.edgeH}}px;background:{{s.scene.hud.edge}}"></div>
+                          <div style="position:absolute;left:{{s.scene.hud.padX}}px;top:0;bottom:{{s.scene.hud.clearH}}px;display:flex;align-items:center;font-family:'Press Start 2P',monospace;font-size:{{s.scene.hud.scoreFs}}px;color:{{s.scene.hud.txt}};text-shadow:3px 3px 0 rgba(0,0,0,.5)">{{s.scene.hud.score}}</div>
+                          <div style="position:absolute;left:0;right:0;top:0;bottom:{{s.scene.hud.clearH}}px;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:{{s.scene.hud.lvlFs}}px;color:{{s.scene.hud.txt}};opacity:.8">{{s.scene.hud.lvl}}</div>
+                          <div style="position:absolute;right:{{s.scene.hud.padX}}px;top:0;bottom:{{s.scene.hud.clearH}}px;display:flex;align-items:center;gap:{{s.scene.hud.gap}}px">
+                            <sc-for list="{{s.scene.hud.lives}}" as="lv">
+                              <div style="width:{{lv.d}}px;height:{{lv.d}}px;border-radius:50%;background:{{lv.bg}};box-shadow:{{lv.sh}};border:{{lv.bd}};position:relative"><div style="position:absolute;left:18%;top:18%;width:32%;height:32%;border-radius:50%;background:#FFFFFF;opacity:{{lv.hl}}"></div></div>
+                            </sc-for>
+                          </div>
+                          <div style="position:absolute;left:0;bottom:0;height:{{s.scene.hud.clearH}}px;width:{{s.scene.hud.clearW}}%;background:{{s.scene.hud.accent}}"></div>
+                        </div>
+                        <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px);opacity:{{scanOp}}"></div>
+                        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(0,0,0,.18) 100%)"></div>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{s.hasMinis}}" hint-placeholder-val="{{false}}">
+                    <sc-for list="{{s.minis}}" as="m">
+                      <div style="position:absolute;left:{{m.x}}px;top:{{m.y}}px;width:{{m.w}}px;height:{{m.h}}px;background:#0a0c13;border-radius:{{m.fr}}px;padding:{{m.bez}}px;box-sizing:border-box;box-shadow:{{m.fsh}}">
+                        <div style="position:relative;width:100%;height:100%;border-radius:{{m.sr}}px;overflow:hidden;background:linear-gradient(180deg,{{m.g1}},{{m.g2}})">
+                          <sc-for list="{{m.rows}}" as="rw"><div style="position:absolute;left:{{rw.x}}px;top:{{rw.y}}px;width:{{rw.w}}px;height:{{rw.h}}px;background:{{rw.bg}}"></div></sc-for>
+                          <div style="position:absolute;left:{{m.rx}}px;top:{{m.ry}}px;width:{{m.rd}}px;height:{{m.rd}}px;border-radius:50%;border:{{m.rbw}}px solid {{m.rcol}};box-sizing:border-box;box-shadow:{{m.rsh}}"></div>
+                          <div style="position:absolute;left:{{m.bx}}px;top:{{m.by}}px;width:{{m.bd}}px;height:{{m.bd}}px;border-radius:50%;background:{{m.bcol}};box-shadow:{{m.bsh}}"></div>
+                          <div style="position:absolute;left:0;right:0;bottom:{{m.nb}}px;text-align:center;font-family:'Press Start 2P',monospace;font-size:{{m.nfs}}px;color:{{m.ncol}}">{{m.name}}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </sc-if>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#6b7394">{{s.label}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div id="play" style="display:flex;flex-direction:column;gap:30px">
+    <div><span style="display:inline-block;padding:10px 14px;border:3px solid #2a3152;background:#0b0e1c;color:#9FD8FF;font-family:'Press Start 2P',monospace;font-size:12px">GOOGLE PLAY</span><span style="font-size:12px;color:#6b7394;margin-left:14px">capturas 1080×1920 + feature graphic 1024×500</span></div>
+    <sc-for list="{{playRows}}" as="row" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Press Start 2P',monospace;font-size:13px;color:#FFD84A">{{row.label}}</div>
+        <div style="display:flex;gap:26px;align-items:flex-start">
+          <sc-for list="{{row.shots}}" as="s">
+            <div style="display:flex;flex-direction:column;gap:8px;flex:none">
+              <div style="width:{{s.dw}}px;height:{{s.dh}}px;position:relative;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.45)">
+                <div id="{{s.id}}" style="position:absolute;left:0;top:0;width:{{s.w}}px;height:{{s.h}}px;transform:scale({{s.k}});transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,{{s.bg1}},{{s.bg2}})">
+                  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 2.4px,transparent 3.6px),radial-gradient(rgba(255,255,255,.12) 1.8px,transparent 3px);background-size:380px 330px,230px 200px;background-position:60px 40px,10px 130px;opacity:.45"></div>
+                  <div style="position:absolute;left:0;right:0;top:{{s.titleTop}}px;text-align:center;font-family:'Press Start 2P',monospace;font-size:{{s.fs}}px;color:{{s.tCol}};text-shadow:{{s.tSh}}px {{s.tSh}}px 0 {{s.tShCol}};line-height:1">{{s.t1}}</div>
+                  <div style="position:absolute;left:0;right:0;top:{{s.t2Top}}px;text-align:center;font-family:'Press Start 2P',monospace;font-size:{{s.fs}}px;color:{{s.tCol}};text-shadow:{{s.tSh}}px {{s.tSh}}px 0 {{s.tShCol}};line-height:1">{{s.t2}}</div>
+                  <sc-if value="{{s.hasScene}}" hint-placeholder-val="{{false}}">
+                    <div style="position:absolute;left:{{s.devX}}px;top:{{s.devTop}}px;width:{{s.devW}}px;height:{{s.devH}}px;background:#0a0c13;border-radius:{{s.devR}}px;box-shadow:0 0 0 5px rgba(0,0,0,.55),0 60px 120px rgba(0,0,0,.55);padding:{{s.bezel}}px;box-sizing:border-box">
+                      <div style="position:relative;width:{{s.scrW}}px;height:{{s.scrH}}px;border-radius:{{s.scrR}}px;overflow:hidden;background:linear-gradient(180deg,{{s.g1}},{{s.g2}})">
+                        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 3px),radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.6px);background-size:300px 260px,180px 160px;background-position:40px 200px,90px 60px;opacity:.5"></div>
+                        <sc-for list="{{s.scene.bricks}}" as="b"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:{{b.w}}px;height:{{b.h}}px;background:{{b.bg}};box-shadow:{{b.sh}}"></div></sc-for>
+                        <sc-for list="{{s.scene.cores}}" as="b"><div style="position:absolute;left:{{b.x}}px;top:{{b.y}}px;width:{{b.w}}px;height:{{b.h}}px;background:{{b.bg}};box-shadow:{{b.sh}}"></div></sc-for>
+                        <sc-for list="{{s.scene.twinkles}}" as="tw"><div style="position:absolute;left:{{tw.x}}px;top:{{tw.y}}px;width:{{tw.d}}px;height:{{tw.d}}px;border-radius:50%;background:rgba(255,255,255,.85)"></div></sc-for>
+                        <sc-for list="{{s.scene.parts}}" as="pp"><div style="position:absolute;left:{{pp.x}}px;top:{{pp.y}}px;width:{{pp.d}}px;height:{{pp.d}}px;background:{{pp.bg}};opacity:{{pp.op}}"></div></sc-for>
+                        <sc-for list="{{s.scene.rings}}" as="rg"><div style="position:absolute;left:{{rg.x}}px;top:{{rg.y}}px;width:{{rg.d}}px;height:{{rg.d}}px;border-radius:50%;border:{{rg.bw}}px solid {{rg.col}};box-sizing:border-box;box-shadow:{{rg.sh}}"></div></sc-for>
+                        <div style="position:absolute;left:{{s.scene.arc.x}}px;top:{{s.scene.arc.y}}px;width:{{s.scene.arc.d}}px;height:{{s.scene.arc.d}}px;border-radius:50%;border:{{s.scene.arc.bw}}px solid transparent;border-top-color:{{s.scene.arc.col}};box-sizing:border-box;transform:rotate(-28deg)"></div>
+                        <sc-for list="{{s.scene.cross}}" as="cr"><div style="position:absolute;left:{{cr.x}}px;top:{{cr.y}}px;width:{{cr.w}}px;height:{{cr.h}}px;background:{{cr.bg}}"></div></sc-for>
+                        <sc-for list="{{s.scene.caps}}" as="cp">
+                          <div style="position:absolute;left:{{cp.x}}px;top:{{cp.y}}px;width:{{cp.w}}px;height:{{cp.h}}px;border-radius:{{cp.r}}px;background:{{cp.bg}};box-shadow:{{cp.sh}};display:flex;align-items:center;justify-content:center">
+                            <div style="position:absolute;left:{{cp.lx}}px;top:{{cp.ly}}px;right:{{cp.lx}}px;height:{{cp.lh}}px;border-radius:{{cp.lh}}px;background:{{cp.light}}"></div>
+                            <div style="font-family:'Press Start 2P',monospace;font-size:{{cp.fs}}px;color:{{cp.tc}};position:relative">{{cp.letter}}</div>
+                          </div>
+                        </sc-for>
+                        <sc-for list="{{s.scene.orbs}}" as="o">
+                          <div style="position:absolute;left:{{o.x}}px;top:{{o.y}}px;width:{{o.d}}px;height:{{o.d}}px;border-radius:50%;background:{{o.bg}};box-shadow:{{o.sh}};opacity:{{o.op}}">
+                            <div style="position:absolute;left:20%;top:20%;width:34%;height:34%;border-radius:50%;background:#FFFFFF;opacity:{{o.hl}}"></div>
+                          </div>
+                        </sc-for>
+                        <sc-for list="{{s.scene.pops}}" as="po"><div style="position:absolute;left:{{po.x}}px;top:{{po.y}}px;transform:translate(-50%,0);font-family:'Press Start 2P',monospace;font-size:{{po.fs}}px;color:{{po.col}};text-shadow:{{po.shx}}px {{po.shx}}px 0 rgba(0,0,0,.5);white-space:nowrap">{{po.text}}</div></sc-for>
+                        <div style="position:absolute;left:0;right:0;bottom:{{s.scene.death.bottom}}px;height:{{s.scene.death.h}}px;background:{{s.scene.death.bg}};opacity:.55"></div>
+                        <div style="position:absolute;left:0;right:0;top:0;height:{{s.scene.hud.h}}px;background:{{s.scene.hud.panel}}">
+                          <div style="position:absolute;left:0;right:0;bottom:0;height:{{s.scene.hud.edgeH}}px;background:{{s.scene.hud.edge}}"></div>
+                          <div style="position:absolute;left:{{s.scene.hud.padX}}px;top:0;bottom:{{s.scene.hud.clearH}}px;display:flex;align-items:center;font-family:'Press Start 2P',monospace;font-size:{{s.scene.hud.scoreFs}}px;color:{{s.scene.hud.txt}};text-shadow:3px 3px 0 rgba(0,0,0,.5)">{{s.scene.hud.score}}</div>
+                          <div style="position:absolute;left:0;right:0;top:0;bottom:{{s.scene.hud.clearH}}px;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:{{s.scene.hud.lvlFs}}px;color:{{s.scene.hud.txt}};opacity:.8">{{s.scene.hud.lvl}}</div>
+                          <div style="position:absolute;right:{{s.scene.hud.padX}}px;top:0;bottom:{{s.scene.hud.clearH}}px;display:flex;align-items:center;gap:{{s.scene.hud.gap}}px">
+                            <sc-for list="{{s.scene.hud.lives}}" as="lv">
+                              <div style="width:{{lv.d}}px;height:{{lv.d}}px;border-radius:50%;background:{{lv.bg}};box-shadow:{{lv.sh}};border:{{lv.bd}};position:relative"><div style="position:absolute;left:18%;top:18%;width:32%;height:32%;border-radius:50%;background:#FFFFFF;opacity:{{lv.hl}}"></div></div>
+                            </sc-for>
+                          </div>
+                          <div style="position:absolute;left:0;bottom:0;height:{{s.scene.hud.clearH}}px;width:{{s.scene.hud.clearW}}%;background:{{s.scene.hud.accent}}"></div>
+                        </div>
+                        <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px);opacity:{{scanOp}}"></div>
+                        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(0,0,0,.18) 100%)"></div>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{s.hasMinis}}" hint-placeholder-val="{{false}}">
+                    <sc-for list="{{s.minis}}" as="m">
+                      <div style="position:absolute;left:{{m.x}}px;top:{{m.y}}px;width:{{m.w}}px;height:{{m.h}}px;background:#0a0c13;border-radius:{{m.fr}}px;padding:{{m.bez}}px;box-sizing:border-box;box-shadow:{{m.fsh}}">
+                        <div style="position:relative;width:100%;height:100%;border-radius:{{m.sr}}px;overflow:hidden;background:linear-gradient(180deg,{{m.g1}},{{m.g2}})">
+                          <sc-for list="{{m.rows}}" as="rw"><div style="position:absolute;left:{{rw.x}}px;top:{{rw.y}}px;width:{{rw.w}}px;height:{{rw.h}}px;background:{{rw.bg}}"></div></sc-for>
+                          <div style="position:absolute;left:{{m.rx}}px;top:{{m.ry}}px;width:{{m.rd}}px;height:{{m.rd}}px;border-radius:50%;border:{{m.rbw}}px solid {{m.rcol}};box-sizing:border-box;box-shadow:{{m.rsh}}"></div>
+                          <div style="position:absolute;left:{{m.bx}}px;top:{{m.by}}px;width:{{m.bd}}px;height:{{m.bd}}px;border-radius:50%;background:{{m.bcol}};box-shadow:{{m.bsh}}"></div>
+                          <div style="position:absolute;left:0;right:0;bottom:{{m.nb}}px;text-align:center;font-family:'Press Start 2P',monospace;font-size:{{m.nfs}}px;color:{{m.ncol}}">{{m.name}}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </sc-if>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#6b7394">{{s.label}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+      <div style="font-family:'Press Start 2P',monospace;font-size:13px;color:#FFD84A">FEATURE GRAPHIC</div>
+      <div style="display:flex;gap:26px;flex-wrap:wrap">
+        <sc-for list="{{features}}" as="f" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:8px;flex:none">
+            <div style="width:460.8px;height:225px;position:relative;flex:none;box-shadow:0 14px 34px rgba(0,0,0,.45)">
+              <div id="{{f.id}}" style="position:absolute;left:0;top:0;width:1024px;height:500px;transform:scale(.45);transform-origin:0 0;overflow:hidden;background:linear-gradient(180deg,#081026,#1C3576)">
+                <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.26) 2px,transparent 3.2px),radial-gradient(rgba(255,255,255,.13) 1.6px,transparent 2.8px);background-size:340px 300px,200px 170px;background-position:50px 30px,120px 90px;opacity:.5"></div>
+                <div style="position:absolute;left:600px;top:44px;width:380px;height:44px;background:repeating-linear-gradient(90deg,#E8504A 0 74px,transparent 74px 86px)"></div>
+                <div style="position:absolute;left:556px;top:100px;width:424px;height:44px;background:repeating-linear-gradient(90deg,#F08A30 0 74px,transparent 74px 86px)"></div>
+                <div style="position:absolute;left:664px;top:130px;width:70px;height:70px;border-radius:50%;background:#F6F8FF;box-shadow:0 0 0 9px #6F7073"></div>
+                <div style="position:absolute;left:678px;top:144px;width:22px;height:22px;border-radius:50%;background:#FFFFFF"></div>
+                <div style="position:absolute;left:700px;top:238px;width:224px;height:224px;border-radius:50%;border:26px solid #9FD8FF;box-sizing:border-box;box-shadow:0 0 0 10px #57778C,inset 0 0 0 10px #57778C,0 16px 30px rgba(0,0,0,.45)"></div>
+                <div style="position:absolute;left:716px;top:254px;width:192px;height:192px;border-radius:50%;border:8px solid transparent;border-top-color:#D9EEFF;box-sizing:border-box;transform:rotate(-28deg)"></div>
+                <div style="position:absolute;left:64px;top:120px;font-family:'Press Start 2P',monospace;font-size:96px;color:#E9F0FF;text-shadow:10px 10px 0 #FFD84A;line-height:1">ORBE!</div>
+                <div style="position:absolute;left:64px;top:262px;font-family:'Press Start 2P',monospace;font-size:{{f.tagFs}}px;color:#E9F0FF;opacity:.92;line-height:1.5;width:560px">{{f.tag}}</div>
+                <div style="position:absolute;left:64px;top:356px;display:flex;gap:16px">
+                  <div style="padding:14px 18px;border:3px solid rgba(233,240,255,.35);background:#060B1E;font-family:'Press Start 2P',monospace;font-size:15px;color:#9FD8FF">16 BITS</div>
+                  <div style="padding:14px 18px;border:3px solid rgba(233,240,255,.35);background:#060B1E;font-family:'Press Start 2P',monospace;font-size:15px;color:#9FD8FF">ARCADE</div>
+                </div>
+                <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 45% 45%,transparent 60%,rgba(0,0,0,.22) 100%)"></div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:#6b7394">{{f.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="textos" style="display:flex;flex-direction:column;gap:26px;max-width:1450px">
+    <div><span style="display:inline-block;padding:10px 14px;border:3px solid #2a3152;background:#0b0e1c;color:#9FD8FF;font-family:'Press Start 2P',monospace;font-size:12px">TEXTOS DE FICHA</span><span style="font-size:12px;color:#6b7394;margin-left:14px">nombre · subtítulo iOS (≤30) · descripción corta Play (≤80) · keywords iOS (≤100)</span></div>
+    <div style="display:flex;gap:26px;align-items:stretch;flex-wrap:wrap">
+      <sc-for list="{{copy}}" as="c" hint-placeholder-count="3">
+        <div style="width:440px;border:3px solid #2a3152;background:#0b0e1c;padding:22px;display:flex;flex-direction:column;gap:16px;flex:none;box-sizing:border-box">
+          <div style="font-family:'Press Start 2P',monospace;font-size:14px;color:#FFD84A">{{c.flag}}</div>
+          <div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:10px;color:#6b7394;letter-spacing:.1em">NOMBRE</div><div style="font-size:15px;color:#E9F0FF">{{c.name}}</div></div>
+          <div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:10px;color:#6b7394;letter-spacing:.1em">SUBTÍTULO iOS · {{c.subN}}/30</div><div style="font-size:14px;color:#E9F0FF">{{c.sub}}</div></div>
+          <div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:10px;color:#6b7394;letter-spacing:.1em">DESCRIPCIÓN CORTA PLAY · {{c.shortN}}/80</div><div style="font-size:13px;color:#c6cde8;line-height:1.55">{{c.short}}</div></div>
+          <div style="display:flex;flex-direction:column;gap:5px"><div style="font-size:10px;color:#6b7394;letter-spacing:.1em">KEYWORDS iOS · {{c.kwN}}/100</div><div style="font-size:12px;color:#c6cde8;line-height:1.55">{{c.kw}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;iconTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;cobalto&quot;,&quot;options&quot;:[&quot;cobalto&quot;,&quot;atardecer&quot;,&quot;esmeralda&quot;,&quot;medianoche&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Ícono&quot;},&quot;scanlines&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Capturas&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const PAL = {
+      cobalto:  {bg1:'#0A1230',bg2:'#23408F',panel:'#060B1E',text:'#E9F0FF',accent:'#FFD84A',ball:'#F6F8FF',ring:'#9FD8FF',rows:['#E8504A','#F08A30','#F6C93C','#57C24E','#3FA9E8','#9D6BE8'],name:'COBALTO'},
+      atardecer:{bg1:'#2B0F45',bg2:'#8A2E63',panel:'#1A0930',text:'#FFE9F2',accent:'#66E8D8',ball:'#FFF4E8',ring:'#FFB6C8',rows:['#FF5E5B','#FF8E4F','#FFC145','#E86BA0','#B05BD8','#7C6FE8'],name:'ATARDECER'},
+      esmeralda:{bg1:'#04231C',bg2:'#14603F',panel:'#021510',text:'#EAFFF2',accent:'#FFE066',ball:'#F2FFF8',ring:'#8CE8B0',rows:['#FFD23F','#F08A30','#E8504A','#3FA9E8','#57C24E','#2BC4A8'],name:'MEDIANOCHE'},
+      medianoche:{bg1:'#05060C',bg2:'#1A1030',panel:'#000000',text:'#E8E9F5',accent:'#FF3B6B',ball:'#FFFFFF',ring:'#2DE2E6',rows:['#FF3B6B','#FF8E3C','#F6E84A','#3BE86B','#2DB8E6','#B05BFF'],name:'MEDIANOCHE'}
+    };
+    PAL.esmeralda.name = 'ESMERALDA';
+    const h2r = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+    const mix = (a,b,f) => {const A=h2r(a),B=h2r(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*f).toString(16).padStart(2,'0')).join('')};
+    const LT = (c,f) => mix(c,'#FFFFFF',f), DK = (c,f) => mix(c,'#000000',f);
+    const RGBA = (h,a) => {const [r,g,b]=h2r(h);return `rgba(${r},${g},${b},${a})`};
+    const r1 = v => Math.round(v*10)/10;
+
+    const T = {
+      es:{label:'ESPAÑOL',hud:'NIVEL',shots:[['TU DEDO ES','LA PALETA'],['MOVETE LIBRE','EN 360°'],['COMBOS','HASTA ×4'],['AGARRÁ LOS','PODERES'],['ELEGÍ TU','TEMA 16 BITS']],feat:'ROMPÉ TODO CON UN DEDO'},
+      en:{label:'ENGLISH',hud:'LEVEL',shots:[['YOUR FINGER','IS THE PADDLE'],['MOVE ANYWHERE','IN 360°'],['CHAIN COMBOS','UP TO ×4'],['CATCH THE','POWER-UPS'],['PICK YOUR','16-BIT THEME']],feat:'ONE FINGER. BREAK IT ALL.'},
+      pt:{label:'PORTUGUÊS',hud:'NÍVEL',shots:[['SEU DEDO É','A RAQUETE'],['MOVA-SE LIVRE','EM 360°'],['EMENDE COMBOS','ATÉ ×4'],['PEGUE OS','PODERES'],['ESCOLHA SEU','TEMA 16 BITS']],feat:'QUEBRE TUDO COM UM DEDO'}
+    };
+    const C = [
+      {pal:'cobalto',level:2,lives:3,score:'1240',clear:.18,broken:['1,6','1,7','2,5','2,6','2,7','3,3','3,7','4,6','4,7'],twinkle:[[0,2],[3,10]],ring:[96,236],balls:[[81,212,-38,28]],pops:[['+8',63,94,1.6]],parts:[60,90,4]},
+      {pal:'atardecer',level:3,lives:3,score:'2870',clear:.28,broken:['0,10','0,11','0,12','1,10','1,11','1,12','2,10','2,11','2,12','3,11'],twinkle:[[1,3]],ring:[117,88],ghosts:[[117,158,.2],[117,122,.42]],balls:[[52,168,-30,-40]],pops:[],parts:[112,74,4]},
+      {pal:'medianoche',level:2,lives:2,score:'3820',clear:.44,broken:['4,1','4,2','4,3','4,4','3,2','3,3','3,4','2,2','2,3','2,4','1,3'],twinkle:[[0,8]],ring:[24,290],balls:[[33,62,26,-30]],pops:[['×4',56,120,3.2],['+24',30,90,1.6]],parts:[34,64,5]},
+      {pal:'esmeralda',level:5,lives:2,score:'7450',clear:.15,tough:2,giant:true,broken:['7,3','7,4','7,5','6,4','6,5','5,4'],twinkle:[[2,1],[4,9],[3,6]],ring:[80,244],balls:[[40,158,-24,30],[120,140,30,24],[95,196,18,-26]],caps:[['M',46,188],['G',86,148],['L',114,222]],pops:[]},
+      {pal:'cobalto',themes:true}
+    ];
+    const OFF = [[-6,-3],[5,-6],[-3,6],[7,3],[-9,1],[2,-9]];
+
+    const scene = (ci, lang, u) => {
+      const c = C[ci], p = PAL[c.pal];
+      const rows = Math.max(4, Math.min(8, 3 + c.level)), tough = c.tough || 0;
+      const cellW = (160-12)/13, bw = r1((cellW-1.4)*u), bh = r1(7*u);
+      const broken = new Set(c.broken || []);
+      const bricks = [], cores = [], twinkles = [];
+      for (let r = 0; r < rows; r++) for (let col = 0; col < 13; col++) {
+        if (broken.has(r+','+col)) continue;
+        const base = p.rows[r%6];
+        const x = r1((6+col*cellW+0.7)*u), y = r1((50+r*8.4)*u);
+        if (r < tough) {
+          bricks.push({x,y,w:bw,h:bh,bg:DK(base,.45),sh:'none'});
+          cores.push({x:r1(x+1.8*u),y:r1(y+1.8*u),w:r1(bw-3.6*u),h:r1(bh-3.6*u),bg:base,sh:`inset 0 ${r1(1.2*u)}px 0 ${LT(base,.3)}`});
+        } else {
+          bricks.push({x,y,w:bw,h:bh,bg:base,sh:`inset 0 ${r1(1.4*u)}px 0 ${LT(base,.4)}, inset 0 ${r1(-1.6*u)}px 0 ${DK(base,.35)}, inset ${r1(1.2*u)}px 0 0 ${LT(base,.2)}`});
+        }
+      }
+      (c.twinkle||[]).forEach(a => {
+        const x = (6+a[1]*cellW+0.7)*u, y = (50+a[0]*8.4)*u;
+        twinkles.push({x:r1(x+bw-3.4*u),y:r1(y+1.4*u),d:r1(2.4*u)});
+      });
+      const band = r1(2.3*u), edge = r1(0.85*u);
+      const R = (c.giant ? 34.6 : 25.6);
+      const rings = [];
+      (c.ghosts||[]).forEach(g => {
+        rings.push({x:r1(g[0]*u-R*u-band/2),y:r1(g[1]*u-R*u-band/2),d:r1(2*R*u+band),bw:band,col:RGBA(p.ring,g[2]),sh:`0 0 0 ${edge}px ${RGBA(DK(p.ring,.45),g[2])}, inset 0 0 0 ${edge}px ${RGBA(DK(p.ring,.45),g[2])}`});
+      });
+      const [rx,ry] = c.ring;
+      rings.push({x:r1(rx*u-R*u-band/2),y:r1(ry*u-R*u-band/2),d:r1(2*R*u+band),bw:band,col:p.ring,sh:`0 0 0 ${edge}px ${DK(p.ring,.45)}, inset 0 0 0 ${edge}px ${DK(p.ring,.45)}, 0 ${r1(1.8*u)}px ${r1(2.6*u)}px rgba(0,0,0,.4)`});
+      const arcD = r1(2*R*u - band*1.4);
+      const arc = {x:r1(rx*u-arcD/2),y:r1(ry*u-arcD/2),d:arcD,bw:r1(0.55*u),col:LT(p.ring,.55)};
+      const cross = [
+        {x:r1(rx*u-3.5*u),y:r1(ry*u-0.7*u),w:r1(7*u),h:r1(1.4*u),bg:RGBA(p.ring,.5)},
+        {x:r1(rx*u-0.7*u),y:r1(ry*u-3.5*u),w:r1(1.4*u),h:r1(7*u),bg:RGBA(p.ring,.5)}
+      ];
+      const orbs = [];
+      const bd = 6.4*u;
+      (c.balls||[]).forEach(b => {
+        const [x,y,vx,vy] = b;
+        orbs.push({x:r1((x-vx*.2)*u-bd*.45/2),y:r1((y-vy*.2)*u-bd*.45/2),d:r1(bd*.45),bg:p.ball,sh:'none',op:.15,hl:0});
+        orbs.push({x:r1((x-vx*.1)*u-bd*.7/2),y:r1((y-vy*.1)*u-bd*.7/2),d:r1(bd*.7),bg:p.ball,sh:'none',op:.32,hl:0});
+        orbs.push({x:r1(x*u-bd/2),y:r1(y*u-bd/2),d:r1(bd),bg:p.ball,sh:`0 0 0 ${r1(0.8*u)}px ${DK(p.ball,.55)}`,op:1,hl:1});
+      });
+      const caps = (c.caps||[]).map(cp => {
+        const col = cp[0]==='M' ? p.accent : cp[0]==='G' ? p.ring : p.rows[4];
+        const w = r1(13*u), h = r1(10*u);
+        return {x:r1(cp[1]*u-w/2),y:r1(cp[2]*u-h/2),w,h,r:r1(5*u),bg:col,letter:cp[0],fs:r1(4.5*u),tc:DK(col,.65),light:LT(col,.5),lx:r1(2*u),ly:r1(1.4*u),lh:r1(1.6*u),sh:`0 ${r1(1.2*u)}px 0 rgba(0,0,0,.35), inset 0 0 0 ${r1(1.3*u)}px ${DK(col,.35)}`};
+      });
+      const pops = (c.pops||[]).map(po => ({text:po[0],x:r1(po[1]*u),y:r1(po[2]*u),fs:r1(po[3]*5*u),col:po[0].indexOf('×')>=0?p.accent:p.text,shx:Math.max(2,r1(po[3]*0.5*u))}));
+      const parts = [];
+      if (c.parts) for (let i = 0; i < c.parts[2]; i++) {
+        parts.push({x:r1((c.parts[0]+OFF[i][0]*0.9)*u),y:r1((c.parts[1]+OFF[i][1]*0.9)*u),d:r1(2.2*u),bg:p.rows[(i*2)%6],op:.85});
+      }
+      const hud = {
+        h:r1(24*u), panel:p.panel, edge:LT(p.panel,.25), edgeH:r1(1.2*u),
+        score:c.score, scoreFs:Math.round(10.5*u), lvl:`${T[lang].hud} ${c.level}`, lvlFs:Math.round(7*u),
+        txt:p.text, accent:p.accent, clearW:r1(c.clear*100), clearH:r1(2.4*u), padX:r1(6*u), gap:r1(3.6*u),
+        lives:[0,1,2].map(i => i < c.lives
+          ? {d:r1(6.4*u),bg:p.accent,sh:`0 0 0 ${r1(0.7*u)}px ${DK(p.accent,.4)}`,bd:'none',hl:.95}
+          : {d:r1(5.6*u),bg:'transparent',sh:'none',bd:`${r1(1.1*u)}px solid ${RGBA(p.text,.25)}`,hl:0})
+      };
+      const death = {bottom:r1(2.4*u),h:r1(1.4*u),bg:`repeating-linear-gradient(90deg, ${p.accent} 0 ${r1(4.5*u)}px, transparent ${r1(4.5*u)}px ${r1(9*u)}px)`};
+      return {bricks,cores,twinkles,rings,arc,cross,orbs,caps,pops,parts,hud,death};
+    };
+
+    const TGT = {
+      ios: {key:'ios',w:1290,h:2796,k:.2,titleTop:170,titlePad:180,maxFs:92,gap:96,devW:1020,bezel:20,devR:118,bleed:70,mw:462,mh:730,mgap:52,mfs:26},
+      play:{key:'play',w:1080,h:1920,k:.2,titleTop:112,titlePad:150,maxFs:64,gap:64,devW:764,bezel:16,devR:88,bleed:56,mw:352,mh:520,mgap:38,mfs:19}
+    };
+
+    const mk = (lang, ci, t) => {
+      const c = C[ci], p = PAL[c.pal];
+      const [l1,l2] = T[lang].shots[ci];
+      const maxLen = Math.max(l1.length, l2.length);
+      const fs = Math.min(t.maxFs, Math.floor((t.w - t.titlePad) / maxLen));
+      const contentTop = t.titleTop + Math.round(fs*2.9) + t.gap;
+      const s = {
+        id:`shot-${t.key}-${lang}-${ci+1}`, w:t.w, h:t.h, k:t.k, dw:r1(t.w*t.k), dh:r1(t.h*t.k),
+        bg1:DK(p.bg1,.35), bg2:DK(p.bg2,.45), fs, t1:l1, t2:l2, tSh:Math.max(3,Math.round(fs/9)),
+        tCol:p.text, tShCol:p.accent, titleTop:t.titleTop, t2Top:t.titleTop + Math.round(fs*1.55),
+        label:`0${ci+1} · ${t.w}×${t.h}`, hasScene:false, hasMinis:false, scene:null, minis:null
+      };
+      if (c.themes) {
+        s.hasMinis = true;
+        const ids = Object.keys(PAL);
+        s.minis = ids.map((k2,i) => {
+          const pp = PAL[k2];
+          const col = i%2, rw = Math.floor(i/2);
+          const x = (t.w - (2*t.mw + t.mgap))/2 + col*(t.mw + t.mgap);
+          const y = contentTop + rw*(t.mh + t.mgap);
+          const mw = t.mw, mh = t.mh;
+          return {
+            x:r1(x), y:r1(y), w:mw, h:mh, fr:r1(mw*.1), sr:r1(mw*.077), bez:r1(mw*.022),
+            fsh: i===0 ? `0 0 0 ${r1(mw*.013)}px ${pp.accent}, 0 30px 60px rgba(0,0,0,.5)` : `0 0 0 ${r1(mw*.009)}px rgba(233,240,255,.18), 0 30px 60px rgba(0,0,0,.5)`,
+            g1:pp.bg1, g2:pp.bg2,
+            rows:[0,1,2,3].map(j => ({x:r1(mw*.055),y:r1(mh*.10+j*mh*.078),w:r1(mw*.845),h:r1(mh*.054),bg:`repeating-linear-gradient(90deg, ${pp.rows[j]} 0 ${r1(mw*.115)}px, transparent ${r1(mw*.115)}px ${r1(mw*.132)}px)`})),
+            rx:r1(mw*.5 - mw*.17), ry:r1(mh*.62 - mw*.17), rd:r1(mw*.34), rbw:r1(mw*.032), rcol:pp.ring,
+            rsh:`0 0 0 ${r1(mw*.011)}px ${DK(pp.ring,.45)}, inset 0 0 0 ${r1(mw*.011)}px ${DK(pp.ring,.45)}`,
+            bx:r1(mw*.60), by:r1(mh*.40), bd:r1(mw*.085), bcol:pp.ball, bsh:`0 0 0 ${r1(mw*.012)}px ${DK(pp.ball,.55)}`,
+            nb:r1(mh*.05), nfs:t.mfs, ncol:pp.text, name:pp.name
+          };
+        });
+      } else {
+        s.hasScene = true;
+        s.devX = r1((t.w - t.devW)/2); s.devTop = contentTop; s.devW = t.devW;
+        s.devH = r1(t.h - contentTop + t.bleed); s.devR = t.devR; s.bezel = t.bezel;
+        s.scrW = t.devW - 2*t.bezel; s.scrH = r1(s.devH - 2*t.bezel); s.scrR = t.devR - t.bezel;
+        s.g1 = p.bg1; s.g2 = p.bg2;
+        s.scene = scene(ci, lang, s.scrW/160);
+      }
+      return s;
+    };
+
+    const langs = ['es','en','pt'];
+    const iosRows = langs.map(lang => ({label:T[lang].label, shots:[0,1,2,3,4].map(ci => mk(lang,ci,TGT.ios))}));
+    const playRows = langs.map(lang => ({label:T[lang].label, shots:[0,1,2,3,4].map(ci => mk(lang,ci,TGT.play))}));
+    const features = langs.map(lang => ({id:'feat-'+lang, tag:T[lang].feat, tagFs:Math.min(24,Math.floor(560/T[lang].feat.length)), label:T[lang].label+' · 1024×500'}));
+
+    const copyRaw = [
+      {flag:'ESPAÑOL',name:'Orbe!',sub:'Rompé todo con un dedo',short:'Arcade 16 bits: tu dedo es un aro de 360° que rompe ladrillos. Sin barras.',kw:'arkanoid,breakout,arcade,retro,16 bits,ladrillos,pelota,aro,combo'},
+      {flag:'ENGLISH',name:'Orbe!',sub:'Break bricks with one finger',short:'16-bit arcade: your finger is a 360° ring that smashes bricks. No paddles.',kw:'arkanoid,breakout,arcade,retro,16-bit,bricks,ball,ring,combo'},
+      {flag:'PORTUGUÊS',name:'Orbe!',sub:'Quebre tudo com um dedo',short:'Arcade 16 bits: seu dedo é um aro 360° que quebra tijolos. Sem barras.',kw:'arkanoid,breakout,arcade,retro,16 bits,tijolos,bola,aro,combo'}
+    ];
+    const copy = copyRaw.map(c => ({...c, subN:c.sub.length, shortN:c.short.length, kwN:c.kw.length}));
+
+    const it = PAL[this.props.iconTheme ?? 'cobalto'] || PAL.cobalto;
+    const stripe = (col, off) => `repeating-linear-gradient(90deg, ${col} 0 152px, transparent 152px 171px)`;
+    const ic = {
+      bg1:it.bg1, bg2:it.bg2, ring:it.ring, ringDk:DK(it.ring,.45), ringHi:LT(it.ring,.55),
+      ball:it.ball, ballDk:DK(it.ball,.55), ballTrail1:RGBA(it.ball,.30), ballTrail2:RGBA(it.ball,.15),
+      acc:it.accent, text:it.text, cross:RGBA(it.ring,.5),
+      row1:stripe(it.rows[0]), row1L:stripe(LT(it.rows[0],.4)), row1D:stripe(DK(it.rows[0],.35)),
+      row2:stripe(it.rows[1]), row2L:stripe(LT(it.rows[1],.4)), row2D:stripe(DK(it.rows[1],.35)),
+      patch:mix(it.bg1,it.bg2,.14), p1:it.rows[1], p2:it.rows[0], p3:it.accent
+    };
+    const icons = [
+      {id:'icon-main', k:.34, dp:348.2, r:'22.4%', cap:'iOS · 1024×1024'},
+      {id:'icon-play', k:.2, dp:204.8, r:'20%', cap:'Play · 512×512'},
+      {id:'icon-s120', k:.1172, dp:120, r:'22.4%', cap:'120 px'},
+      {id:'icon-s60', k:.0586, dp:60, r:'22.4%', cap:'60 px'}
+    ];
+
+    return {
+      icons, ic, wordTag:'ROMPÉ TODO CON UN DEDO · BREAK IT ALL · QUEBRE TUDO',
+      iosRows, playRows, features, copy,
+      scanOp:(this.props.scanlines ?? true) ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>

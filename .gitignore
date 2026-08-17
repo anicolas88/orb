@@ -47,3 +47,4 @@ app.*.map.json
 # Artefactos de desarrollo
 shots/
 run_emu.log
+design_kit/support.js
